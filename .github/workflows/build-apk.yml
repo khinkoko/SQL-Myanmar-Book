@@ -31,8 +31,14 @@ jobs:
       - name: Build web app
         run: npm run build
 
+      - name: Check Node version
+        run: |
+          node -v
+          npm -v
+          node -e "if (Number(process.versions.node.split('.')[0]) < 24) process.exit(1)"
+
       - name: Sync Android
-        run: npx cap sync android
+        run: npx --yes cap sync android
 
       - name: Build APK
         run: |
